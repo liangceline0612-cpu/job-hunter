@@ -1,0 +1,15 @@
+[Unit]
+Description=AI Job Hunter Web
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/job-hunter
+ExecStart=/usr/bin/node server/production.mjs
+Restart=always
+RestartSec=5
+Environment=PORT=5174
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

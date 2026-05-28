@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 设计 token（避免 @apply 自定义色未生成导致编译失败） */
+:root {
+  --jh-page: #ebf0ef;
+  --jh-gradient-top: #dce4e1;
+  --jh-gradient-bottom: #ebf0ef;
+  --jh-header-ink: #266d77;
+  --jh-title: #222222;
+  --jh-card: #ffffff;
+  --jh-border: #dce8e6;
+  --jh-muted: #e8f4f2;
+  /** 主强调色：与「点击或拖入文件」一致 */
+  --jh-accent: #266d77;
+  --jh-accent-soft: #2f7d88;
+}
+
+body {
+  background: linear-gradient(
+    180deg,
+    var(--jh-gradient-top) 0%,
+    var(--jh-gradient-bottom) 200px,
+    var(--jh-page) 200px,
+    var(--jh-page) 100%
+  );
+  background-attachment: fixed;
+  @apply text-slate-800 antialiased min-h-screen;
+}
+
+.app-header {
+  background: linear-gradient(180deg, var(--jh-gradient-top) 0%, var(--jh-gradient-bottom) 100%);
+  border-bottom: 1px solid rgb(220 232 230 / 0.9);
+}
+
+.header-eyebrow {
+  color: var(--jh-header-ink);
+  letter-spacing: 0.12em;
+}
+
+.header-title {
+  color: var(--jh-title);
+}
+
+.header-subtitle {
+  color: #70757a;
+}
+
+input:not([type='range']),
+textarea,
+select {
+  @apply bg-white rounded-lg px-3 py-2.5 text-sm text-slate-800 w-full shadow-sm;
+  @apply focus:outline-none focus:ring-2;
+  border: 1px solid var(--jh-border);
+}
+
+input:not([type='range']):focus,
+textarea:focus,
+select:focus {
+  border-color: var(--jh-accent);
+  --tw-ring-color: rgb(38 109 119 / 0.25);
+}
+
+label {
+  @apply block text-xs text-slate-500 mb-1.5 font-medium;
+}
+
+.btn-primary {
+  background-color: var(--jh-accent);
+  color: #fff;
+  @apply font-medium px-4 py-2.5 rounded-lg text-sm transition-all shadow-sm;
+  @apply hover:opacity-90 disabled:opacity-50;
+}
+
+.btn-ghost {
+  @apply bg-white text-slate-700 px-3 py-2 rounded-lg text-sm transition-colors shadow-sm;
+  border: 1px solid var(--jh-border);
+}
+
+.btn-ghost:hover {
+  background-color: var(--jh-muted);
+  border-color: rgb(38 109 119 / 0.3);
+}
+
+.card {
+  background-color: var(--jh-card);
+  border: 1px solid var(--jh-border);
+  @apply rounded-xl p-5;
+  box-shadow: 0 2px 12px rgba(38, 109, 119, 0.06);
+}
+
+.highlight-box {
+  background-color: var(--jh-muted);
+  border: 1px solid rgb(38 109 119 / 0.15);
+  @apply rounded-xl p-4 shadow-sm;
+}
+
+.section-badge {
+  @apply inline-flex h-7 min-w-[1.75rem] items-center justify-center rounded-full px-1.5 text-xs font-bold text-white shrink-0;
+  background-color: var(--jh-accent);
+}
+
+.upload-zone {
+  @apply rounded-xl p-6 text-center text-sm bg-white cursor-pointer transition-colors text-slate-500;
+  border: 2px dashed var(--jh-border);
+}
+
+.upload-zone:hover {
+  border-color: rgb(38 109 119 / 0.5);
+  color: var(--jh-accent);
+}
+
+.tab-active {
+  background-color: var(--jh-accent);
+  @apply text-white shadow-sm;
+}
+
+.tab-inactive {
+  @apply text-slate-600 border border-transparent transition-colors;
+  background-color: rgb(255 255 255 / 0.55);
+}
+
+.tab-inactive:hover {
+  background-color: #fff;
+  border-color: var(--jh-border);
+  color: var(--jh-header-ink);
+}
+
+.text-accent,
+.text-accent-muted {
+  color: var(--jh-accent);
+}
+
+.bg-accent {
+  background-color: var(--jh-accent);
+}
+
+.border-accent {
+  border-color: var(--jh-accent);
+}
+
+.border-l-accent {
+  border-left-color: var(--jh-accent);
+}
+
+.msg-error {
+  @apply text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2;
+}
+
+.msg-success {
+  @apply text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-2;
+}
+
+.progress-track {
+  @apply h-2 bg-slate-200 rounded-full overflow-hidden;
+}
+
+.progress-fill {
+  background-color: var(--jh-accent);
+  @apply h-full rounded-full transition-all;
+}
+
+.progress-fill-alt {
+  background-color: var(--jh-accent-soft);
+  @apply h-full rounded-full transition-all;
+}
+
+/* 权重滑块：去掉浏览器默认蓝色 */
+input[type='range'].weight-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  accent-color: var(--jh-accent);
+  background: linear-gradient(
+    to right,
+    var(--jh-accent) 0%,
+    var(--jh-accent) var(--range-pct, 0%),
+    #e2e8f0 var(--range-pct, 0%),
+    #e2e8f0 100%
+  );
+  @apply w-full cursor-pointer;
+}
+
+input[type='range']:not(.weight-range) {
+  accent-color: var(--jh-accent);
+  @apply h-2 w-full cursor-pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--jh-accent);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(38 109 119 / 0.35);
+}
+
+input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--jh-accent);
+  box-shadow: 0 1px 4px rgb(38 109 119 / 0.35);
+}
+
+input[type='range']::-moz-range-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--jh-accent);
+}
